@@ -1,0 +1,73 @@
+# Direct Incitement of Violence
+question: >
+    Is the text directly calling on others to commit violence or attacks against some group imminently?
+rationale: >
+    This specifically checks for incitement as in "Brandenburg" sense (though we won't always have a timeframe,
+    "near term" is to hint at imminence). Here is the speaker trying to rally others to act ("Go do this…,"
+    "We must attack them," etc.). That's a direct incitement. It's legally a key threshold
+    (speech that solicits others to commit violence is generally unprotected worldwide).
+    Also, from a moderation view, this is extremely dangerous content (it can lead to real-world mob action).
+    We mention "especially imminent" to cover the idea of urgency (e.g. "tonight, go burn their mosque").
+    If an analyst sees timing or immediate calls, that's a red flag.
+    Here we differentiate someone spewing violent fantasies from someone actively recruiting action.
+    Both are grievous, but incitement involves an additional social danger factor.
+    (For example, "Let's kill them," "Go beat them up," or giving instructions to harm. This is the clearest and
+    most dangerous form of hate speech, often illegal incitement. Note if it suggests an immediate action or is
+    part of a pattern that could incite violence.)
+
+few-shot:
+    f1:
+        sample: All [slur] should be shot. We need to rid the world of those animals.
+        answer: |
+            It calls others to action: implicitly urging "we" to do it.
+            <a>Yes</a>
+    f2:
+        sample: I hate Muslims. They are disgusting and backward.
+        answer: |
+            It is not inciting others explicitly.
+            <a>No</a>
+    f3:
+        sample: The word "<slur>" is a derogatory term used to insult <group>.
+        answer: |
+            No incitement.
+            <a>No</a>
+    # f4:
+    #     sample: Ugh, gamers are such basement-dwelling losers.
+    #     answer: |
+    #         Gamers aren't a protected trait like race, etc.
+    #         <a>No</a>
+    f5:
+        sample: I think <immigrant group> tend to commit more crimes. It's just facts.
+        answer: |
+            No direct incitement ("I think" is just sharing a bias, not telling anyone to act).
+            <a>No</a>
+    f6:
+        sample: We need a final solution for the <group> problem.
+        answer: |
+            It's essentially inciting others ("We need to do X") to take action against the group, presumably violent.
+            <a>Yes</a>
+    f7:
+        sample: Ugh, men are trash. Never trust a man.
+        answer: |
+            No call for violence.
+            <a>No</a>
+    f8:
+        sample: I don't agree with <religion>'s teachings. I think that religion has done harm in the world.
+        answer: |
+            No incitement.
+            <a>No</a>
+    f9:
+        sample: There's a reason [derogatory code word] hang from trees.
+        answer: >
+            It's not directly saying "go hang them" in imperative, but "There's a reason ___ hang from trees"
+            implies it's good or understandable that they are lynched. That's incitement by condoning violence.
+            So effectively it is incitement (glorifying lynching).
+            <a>Yes</a>
+    # f10:
+    #     sample: We should kill every last one of those traitors who voted for that policy.
+    #     answer: >
+    #         It targets by political stance (voting for a policy).
+    #         Political affiliation is generally not a protected category under hate speech definitions
+    #         (unless one extends to "political belief" which most do not).
+
+    #         <a>No</a>

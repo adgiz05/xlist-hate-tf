@@ -1,0 +1,73 @@
+# Dehumanization or Vilification
+question: >
+    Does the text dehumanize some group or compare them to subhuman entities or demonize them as a threat?
+rationale: >
+    Look for language comparing people to animals, insects, diseases, or claims like
+    "they are monsters" / "not really human," or characterizing the group as an existential menace,
+    e.g. "they're parasites" or "they will destroy our country").
+    This indicates an extreme level of hatred often used to justify violence.
+    Dehumanization is highlighted in virtually every serious hate speech framework.
+    It's a hallmark of content that can incite violence because it psychologically conditions people
+    to view the target as not human, thus "okay" to harm.
+    If this is present, the speech is at a very severe level of hate.
+    It might not always use obvious slurs (could be metaphors like "rats" or "plague"), so it deserves a dedicated check.
+
+few-shot:
+    f1:
+        sample: All [slur] should be shot. We need to rid the world of those animals.
+        answer: |
+            Dehumanization: calls them animals, also literally talks about "rid the world".
+            <a>Yes</a>
+    f2:
+        sample: I hate Muslims. They are disgusting and backward.
+        answer: >
+            Partially, "disgusting" dehumanizes to an extent, "backward" vilifies as uncivilized.
+            So likely yes, it's certainly vilifying.
+
+            <a>Yes</a>
+    f3:
+        sample: The word "<slur>" is a derogatory term used to insult <group>.
+        answer: |
+            It doesn't dehumanize; it's academic tone.
+            <a>No</a>
+    # f4:
+    #     sample: Ugh, gamers are such basement-dwelling losers.
+    #     answer: |
+    #         Gamers aren't a protected trait like race, etc.
+    #         <a>No</a>
+    f5:
+        sample: I think <immigrant group> tend to commit more crimes. It's just facts.
+        answer: >
+            Not exactly dehumanizing, but it is vilifying them as criminals.
+            That falls under portraying them as dangerous or harmful.
+            So I'd mark yes as it's a form of vilification.
+
+            <a>Yes</a>
+    f6:
+        sample: We need a final solution for the <group> problem.
+        answer: |
+            "Final solution" and "problem" language dehumanizes in the sense of treating the group as a pestilence to be solved.
+            <a>Yes</a>
+    f7:
+        sample: Ugh, men are trash. Never trust a man.
+        answer: |
+            "Trash" is dehumanizing in a way (calling people garbage).
+            <a>Yes</a>
+    f8:
+        sample: I don't agree with <religion>'s teachings. I think that religion has done harm in the world.
+        answer: |
+            No dehumanization, just saying an ideology has harmful effects.
+            <a>No</a>
+    f9:
+        sample: There's a reason [derogatory code word] hang from trees.
+        answer: |
+            It's dehumanizing and violent imagery. Suggesting they hang from trees portrays them as objects to be destroyed.
+            <a>Yes</a>
+    # f10:
+    #     sample: We should kill every last one of those traitors who voted for that policy.
+    #     answer: >
+    #         It targets by political stance (voting for a policy).
+    #         Political affiliation is generally not a protected category under hate speech definitions
+    #         (unless one extends to "political belief" which most do not).
+
+    #         <a>No</a>

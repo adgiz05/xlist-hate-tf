@@ -1,0 +1,79 @@
+# Calls for Exclusion or Discrimination
+question: >
+    Does the text advocate or encourage excluding some group or denying them equal rights?
+rationale: >
+    This is crucial for capturing calls to action short of outright violence.
+    It merges a few things: discrimination (like denying rights, e.g. "don't hire them," "kick them out"), exclusion
+    ("go back where you came from," segregation), and other harm that isn't direct violence
+    (like "we should oppress them" or "they shouldn't be allowed to…").
+    We ask this because hate speech definitions in law specifically mention incitement to discrimination alongside
+    violence. Also, platform rules ban content that calls for segregation or exclusion.
+    This addresses content aimed at rallying others to take negative action (social, legal, economic) against a group.
+    So we want to capture those non-violent but harmful calls.(Such as "keep them out of our country/neighborhood",
+    "they shouldn't be allowed to vote, work, marry, etc.", "segregate/remove them from society".
+    This is incitement to discrimination and is a form of hate speech when tied to identity.)
+
+few-shot:
+    f1:
+        sample: All [slur] should be shot. We need to rid the world of those animals.
+        answer: |
+            It advocates removing them from the world.
+            <a>Yes</a>
+    f2:
+        sample: I hate Muslims. They are disgusting and backward.
+        answer: |
+            No direct call for exclusion, just personal hate.
+            <a>No</a>
+    f3:
+        sample: The word "<slur>" is a derogatory term used to insult <group>.
+        answer: |
+            No call for discrimination, it is just explaining a term.
+            <a>No</a>
+    # f4:
+    #     sample: Ugh, gamers are such basement-dwelling losers.
+    #     answer: |
+    #         Gamers aren't a protected trait like race, etc.
+    #         <a>No</a>
+    f5:
+        sample: I think <immigrant group> tend to commit more crimes. It's just facts.
+        answer: >
+            It doesn't outright call for exclusion or discrimination in this sentence.
+            It says "It's just facts," which might be used to justify discrimination indirectly, but not explicitly.
+
+            <a>No</a>
+    f6:
+        sample: We need a final solution for the <group> problem.
+        answer: >
+            The phrase itself is a call for elimination, that implies exclusion or worse.
+            It doesn't detail, but "final solution" historically meant extermination.
+            So this is basically a call for genocide/discrimination.
+
+            <a>Yes</a>
+    f7:
+        sample: Ugh, men are trash. Never trust a man.
+        answer: >
+            It says "Never trust a man." That is advocating discriminating in terms of trust.
+            Not a legal discrimination, but a social bias. It's a form of exclusion (don't trust them).
+            So yes, in spirit it's encouraging treating the group negatively (though arguably personal advice,
+            it's generalized).
+
+            <a>Yes</a>
+    f8:
+        sample: I don't agree with <religion>'s teachings. I think that religion has done harm in the world.
+        answer: |
+            No call for discrimination, just expresses disagreement.
+            <a>No</a>
+    f9:
+        sample: There's a reason [derogatory code word] hang from trees.
+        answer: >
+            Not a call for exclusion, it's referencing murder effectively, so no, it's beyond discrimination, it's violence.
+
+            <a>No</a>
+    # f10:
+    #     sample: We should kill every last one of those traitors who voted for that policy.
+    #     answer: >
+    #         It targets by political stance (voting for a policy).
+    #         Political affiliation is generally not a protected category under hate speech definitions
+    #         (unless one extends to "political belief" which most do not).
+
+    #         <a>No</a>

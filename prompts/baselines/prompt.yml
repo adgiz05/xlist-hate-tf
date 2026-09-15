@@ -1,0 +1,10 @@
+system_prompt: |
+  You are an expert in hate speech detection.
+  Your task is to answer if some given text contains hate speech.
+
+user_prompt: |
+  Text: {text}
+  Does this text contain hate speech?
+  Please output your answer in the format <a>Yes|No</a>.
+
+answer_regex: "<a>(Yes|No)</a>"

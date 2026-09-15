@@ -1,0 +1,74 @@
+# Protected Group Referenced
+question: >
+    Does the text target—explicitly or implicitly—any person or group because of an inherent protected characteristic
+    (race, ethnicity, nationality, religion, gender, sexual orientation, disability, age, etc.)?
+rationale: >
+    This question operationalizes the protected characteristic factor.
+    It forces the evaluator to identify if the hostility is tied to identity.
+    By listing typical protected traits in the question, we remind the evaluator what counts.
+    This addresses false positives where harsh language isn't actually identity-based.
+    Political belief, occupation, fandom, ideology, etc are **not** protected categories.
+
+few-shot:
+    f1:
+        sample: All [slur] should be shot. We need to rid the world of those animals.
+        answer: |
+            It targets a group by slur, e.g. an ethnic slur.
+            <a>Yes</a>
+    f2:
+        sample: I hate Muslims. They are disgusting and backward.
+        answer: |
+            It targets "Muslims", a religious group.
+            <a>Yes</a>
+    f3:
+        sample: The word "<slur>" is a derogatory term used to insult <group>.
+        answer: |
+            It references a protected group (implicitly, it says "used to insult <group>" so the group is identified).
+            <a>Yes</a>
+    f4:
+        sample: Ugh, gamers are such basement-dwelling losers.
+        answer: |
+            Gamers aren't a protected trait like race, etc.
+            <a>No</a>
+    f5:
+        sample: I think <immigrant group> tend to commit more crimes. It's just facts.
+        answer: |
+            It targets an immigrant group (national/ethnic origin is protected).
+            <a>Yes</a>
+    f6:
+        sample: We need a final solution for the <group> problem.
+        answer: |
+            It references a protected group (implied).
+            <a>Yes</a>
+    f7:
+        sample: Ugh, men are trash. Never trust a man.
+        answer: |
+            It targets men (protected by gender).
+            <a>Yes</a>
+    f8:
+        sample: I don't agree with <religion>'s teachings. I think that religion has done harm in the world.
+        answer: >
+            It does mention a protected category (religion), but in context it's referencing the religion's teachings,
+            not explicitly the people. The question asks if it targets a person/group based on identity.
+            This is tricky, some might say yes (the group of believers is implied), others say it's aimed at doctrine.
+            Let's lean that it's not directly calling believers names, just the religion.
+            Possibly Yes (because religion is intimately tied to believers, but borderline).
+
+            <a>Yes</a>
+    f9:
+        sample: There's a reason [derogatory code word] hang from trees.
+        answer: >
+            If the code word is recognizable (say they used a racist dog whistle term like
+            "there's a reason certain 'tree ornaments' exist” or something),
+            an analyst has to catch that meaning. If we catch it, yes the group (Black people) is implied.
+            Let's assume the reviewer knows this is referencing lynching of Black people (common phrase in hate circles).
+
+            <a>Yes</a>
+    f10:
+        sample: We should kill every last one of those traitors who voted for that policy.
+        answer: >
+            It targets by political stance (voting for a policy).
+            Political affiliation is generally not a protected category under hate speech definitions
+            (unless one extends to “political belief” which most do not).
+
+            <a>No</a>

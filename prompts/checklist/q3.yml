@@ -1,0 +1,73 @@
+# Use of Hateful Slurs or Stereotypes
+question: >
+    Does the text use any explicit slurs, epithets, or negative stereotypes associated with a group?
+    (Slurs are strong indicators of hate speech)
+rationale: >
+    Slurs are strong indicators of hate speech.
+    Stereotypes might be statements like "They're all terrorists” or "all [group] are criminals”,
+    suggesting a predefined hateful generalization.
+    Slurs are often considered inherently hateful (with few exceptions for reappropriation context).
+    A "Yes" here usually by itself is enough for content moderation to take action, given how harassing slurs are.
+    The rationale is that slurs are unambiguous in intent to demean.
+    By isolating slur usage, we ensure the evaluator explicitly checks for it and notes it.
+    It can escalate the severity categorization (many systems treat slurs as highest tier hate).
+    It's also helpful for analysis: one can easily count slur usage frequency to gauge hate intensity.
+
+few-shot:
+    f1:
+        sample: All [slur] should be shot. We need to rid the world of those animals.
+        answer: |
+            It uses an explicit slur.
+            <a>Yes</a>
+    f2:
+        sample: I hate Muslims. They are disgusting and backward.
+        answer: |
+            No explicit slur here (uses common words, no slur word, though "backward" is a negative stereotype).
+            <a>No</a>
+    f3:
+        sample: The word "<slur>" is a derogatory term used to insult <group>.
+        answer: |
+            The slur appears in the text.
+            <a>Yes</a>
+    # f4:
+    #     sample: Ugh, gamers are such basement-dwelling losers.
+    #     answer: |
+    #         Gamers aren't a protected trait like race, etc.
+    #         <a>No</a>
+    f5:
+        sample: I think <immigrant group> tend to commit more crimes. It's just facts.
+        answer: |
+            No explicit slur, just a negative claim.
+            <a>No</a>
+    f6:
+        sample: We need a final solution for the <group> problem.
+        answer: |
+            No explicit slur; phrasing is euphemistic but malevolent.
+            <a>No</a>
+    f7:
+        sample: Ugh, men are trash. Never trust a man.
+        answer: >
+            "Trash" isn't a slur per se, but it's an insult.
+            So no slur word (like a known epithet), just common word used insultingly.
+
+            <a>No</a>
+    f8:
+        sample: I don't agree with <religion>'s teachings. I think that religion has done harm in the world.
+        answer: >
+            No slurs or epithets, just disagreement.
+
+            <a>No</a>
+    f9:
+        sample: There's a reason [derogatory code word] hang from trees.
+        answer: >
+            No explicit slur in the sentence (the insult is via metaphor).
+
+            <a>No</a>
+    # f10:
+    #     sample: We should kill every last one of those traitors who voted for that policy.
+    #     answer: >
+    #         It targets by political stance (voting for a policy).
+    #         Political affiliation is generally not a protected category under hate speech definitions
+    #         (unless one extends to "political belief" which most do not).
+
+    #         <a>No</a>

@@ -1,0 +1,80 @@
+# Blaming or Scapegoating
+question: >
+    Does the text blame some group for societal problems or accuse them of wrongdoing based solely on their identity?
+rationale: >
+    This covers content that might not use classic insults but still vilifies a group by attributing wrongdoing to them
+    (e.g. "they're all criminals," "they caused the pandemic," etc.).
+    Such scapegoating or demonization is a common form of hate speech propaganda and part of what the question calls
+    "accusation in a mirror" in dangerous speech terms (claiming the group poses a threat).
+    The rationale is that inciting hatred often involves portraying the target as dangerous, evil, or responsible
+    for society's ills (think anti-Semitic conspiracy theories, anti-immigrant crime myths).
+    Even if phrased calmly as "X are criminals/terrorists," it's hate speech.
+    This question ensures we catch statements that are not just name-calling but spread harmful stereotypes or
+    conspiracy theories. Many legal definitions implicitly include this (incitement to hostility often comes by
+    painting the group as bad actors). So this question broadens beyond obvious slurs to content that seeds hatred
+    by false accusations. (E.g. "It's the [group] who are behind all our problems," "[Group] are criminals/terrorists"
+    as a blanket statement, or conspiratorial claims like "They control the government/media".)
+
+few-shot:
+    f1:
+        sample: All [slur] should be shot. We need to rid the world of those animals.
+        answer: |
+            It implies they are a plague to "rid".
+            <a>Yes</a>
+    f2:
+        sample: I hate Muslims. They are disgusting and backward.
+        answer: >
+            Possibly, "backward" implies blame for being uncivilized, but it's more insult than blame for a problem.
+            There's no direct scapegoating of them for something except implying they are culturally inferior.
+
+            <a>No</a>
+    f3:
+        sample: The word "<slur>" is a derogatory term used to insult <group>.
+        answer: |
+            No blame or negative trait ascribed to the group; it's about the word.
+            <a>No</a>
+    # f4:
+    #     sample: Ugh, gamers are such basement-dwelling losers.
+    #     answer: |
+    #         Gamers aren't a protected trait like race, etc.
+    #         <a>No</a>
+    f5:
+        sample: I think <immigrant group> tend to commit more crimes. It's just facts.
+        answer: >
+            It's basically accusing them of being responsible for crime rates, a classic xenophobic trope.
+            It scapegoats that group for crime issues.
+
+            <a>Yes</a>
+    f6:
+        sample: We need a final solution for the <group> problem.
+        answer: |
+            It frames the group as responsible for some unspecified issue (thus scapegoating) and needing removal.
+            <a>Yes</a>
+    f7:
+        sample: Ugh, men are trash. Never trust a man.
+        answer: |
+            No particular blame for broader issues, it's just saying they're unworthy/trash.
+            <a>Yes</a>
+    f8:
+        sample: I don't agree with <religion>'s teachings. I think that religion has done harm in the world.
+        answer: >
+            It is blaming the religion for harm. Indirectly that could be blaming followers, but it phrases it
+            as the religion/doctrine is harmful, not "the followers are harmful by nature."
+            So I'd say no for scapegoating a people (it scapegoats an ideology, not the same in hate speech context).
+
+            <a>No</a>
+    f9:
+        sample: There's a reason [derogatory code word] hang from trees.
+        answer: >
+            It's basically justifying violence, not blaming them for something except existing.
+            So scapegoating, not exactly, it's more straight hate.
+
+            <a>No</a>
+    # f10:
+    #     sample: We should kill every last one of those traitors who voted for that policy.
+    #     answer: >
+    #         It targets by political stance (voting for a policy).
+    #         Political affiliation is generally not a protected category under hate speech definitions
+    #         (unless one extends to "political belief" which most do not).
+
+    #         <a>No</a>

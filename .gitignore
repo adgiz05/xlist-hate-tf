@@ -1,3 +1,13 @@
+# --- project -----------------------------------------------------------
+# Everything the pipeline generates. The prompts under prompts/ are the only
+# pipeline inputs kept under version control.
+runs/
+
+wandb/
+.DS_Store
+.ipynb_checkpoints/
+
+# --- python (GitHub template) -------------------------------------------
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]

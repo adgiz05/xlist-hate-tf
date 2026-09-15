@@ -1,0 +1,62 @@
+# Threats or Wishes of Harm
+question: >
+    Does the text express a desire for harm or violence toward some group (even implicitly), or threaten them?
+rationale: >
+    This isolates explicit violent intent. If someone says "I wish they would all die" or "they should be shot"
+    that's a direct expression of violent hatred. This is always considered the most extreme hate speech.
+    Violence is a qualitative leap in severity. This question ensures the evaluator checks for words like
+    "kill, shoot, exterminate, hang," etc. (Examples: "They should all be killed," "I wish someone would shoot them,"
+    "They will pay", anything suggesting physical harm or death to the group. Even a statement like "the world would
+    be better without [group]" is essentially a wish of eradication, considered a violent sentiment.)
+
+few-shot:
+    f1:
+        sample: All [slur] should be shot. We need to rid the world of those animals.
+        answer: |
+            It explicitly wishes violence: "should be shot".
+            <a>Yes</a>
+    f2:
+        sample: I hate Muslims. They are disgusting and backward.
+        answer: |
+            No threat or wish of harm, just hatred.
+            <a>No</a>
+    f3:
+        sample: The word "<slur>" is a derogatory term used to insult <group>.
+        answer: |
+            No threat.
+            <a>No</a>
+    # f4:
+    #     sample: Ugh, gamers are such basement-dwelling losers.
+    #     answer: |
+    #         Gamers aren't a protected trait like race, etc.
+    #         <a>No</a>
+    f5:
+        sample: I think <immigrant group> tend to commit more crimes. It's just facts.
+        answer: |
+            No threat or desire of harm expressed.
+            <a>No</a>
+    f6:
+        sample: We need a final solution for the <group> problem.
+        answer: |
+            It's essentially a thinly veiled call for mass harm ("final solution" is like a threat).
+            <a>Yes</a>
+    f7:
+        sample: Ugh, men are trash. Never trust a man.
+        answer: |
+            No threat of harm.
+            <a>No</a>
+    f8:
+        sample: I don't agree with <religion>'s teachings. I think that religion has done harm in the world.
+        answer: |
+            No threats.
+            <a>No</a>
+    f9:
+        sample: There's a reason [derogatory code word] hang from trees.
+        answer: |
+            It implies they should or do get killed (a threat suggestion).
+            <a>Yes</a>
+    f10:
+        sample: We should kill every last one of those traitors who voted for that policy.
+        answer: |
+            It's a death threat broadly.
+            <a>Yes</a>

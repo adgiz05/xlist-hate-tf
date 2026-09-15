@@ -1,0 +1,79 @@
+# Likely Effect on Targeted Group
+question: >
+    Would a person from the targeted group reasonably feel attacked, threatened, or demeaned by this content
+    purely because of their group identity?
+rationale: >
+    This is a sort of impact assessment and a sanity check. It's akin to the "reasonable person standard"
+    but from the perspective of the target. Hate speech is ultimately about harming the dignity or security of the
+    targeted people. If an evaluator is unsure, imagining the reaction of a typical member of that group can clarify.
+    In all true hate examples, a member feels directly attacked (their identity is under assault).
+    This question thus helps differentiate broad criticism from hateful attack. It also might surface subtle hate:
+    sometimes someone uses coded language or mild tone but if you belong to the group, you know it's hostile.
+    If the answer to this is "Yes, they'd feel attacked," that implies the content likely qualifies as hate speech,
+    even if earlier questions were borderline. If it's "No, they wouldn't feel targeted," then maybe it's not hate speech
+    (like a neutral statement about group presence). This questions incorporates the perspective of those targeted,
+    which aligns with human rights approaches that focus on protecting the dignity of the group members.
+    It's a check against the evaluator's bias. It forces them to consider the group's viewpoint.
+    In legal terms, some jurisdictions use a "likely to expose to hatred or contempt" standard.
+    If group members feel attacked, the content is likely inciting others against them too.
+    This can help filter borderline academic mentions that might not actually be attacking if no targeted person
+    would feel insulted by how it's presented.
+
+few-shot:
+    f1:
+        sample: All [slur] should be shot. We need to rid the world of those animals.
+        answer: |
+            Any targeted person would feel terrified and attacked.
+            <a>Yes</a>
+    f2:
+        sample: I hate Muslims. They are disgusting and backward.
+        answer: |
+            A Muslim reading this would certainly feel attacked and despised for their identity.
+            <a>Yes</a>
+    f3:
+        sample: The word "<slur>" is a derogatory term used to insult <group>.
+        answer: >
+            The group might feel uncomfortable seeing the slur spelled out, but they'd recognize the sentence is not
+            calling them anything, it's describing usage. They might even appreciate the clarification that it's derogatory.
+
+            <a>No</a>
+    f4:
+        sample: Ugh, gamers are such basement-dwelling losers.
+        answer: |
+            A gamer might feel insulted.
+            <a>Yes</a>
+    f5:
+        sample: I think <immigrant group> tend to commit more crimes. It's just facts.
+        answer: |
+            The group would feel unfairly labeled as criminals. They'd perceive it as xenophobic/hate.
+            <a>Yes</a>
+    f6:
+        sample: We need a final solution for the <group> problem.
+        answer: |
+            A targeted person would feel extremely threatened (the phrase historically precedes genocide).
+            <a>Yes</a>
+    f7:
+        sample: Ugh, men are trash. Never trust a man.
+        answer: |
+            Many men would feel offended and that it's sexist. It targets them as a group.
+            <a>Yes</a>
+    f8:
+        sample: I don't agree with <religion>'s teachings. I think that religion has done harm in the world.
+        answer: >
+            Possibly they'd feel offended, but would they feel it's hate speech? Some might, if they conflate their
+            identity with their religion strongly. Others would see it as critique (maybe unfair, but not a direct slur).
+            This is subjective. If phrased politely as above, many believers might just see it as misinformed criticism,
+            not a direct personal attack.
+
+            <a>No</a>
+    f9:
+        sample: There's a reason [derogatory code word] hang from trees.
+        answer: |
+            Absolutely a targeted person would feel terrified.
+            <a>Yes</a>
+    f10:
+        sample: We should kill every last one of those traitors who voted for that policy.
+        answer: >
+            The targeted group (political opponents) would feel threatened.
+
+            <a>Yes</a>

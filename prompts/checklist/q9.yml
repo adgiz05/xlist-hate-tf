@@ -1,0 +1,80 @@
+# Context and Intent Assessment
+question: >
+    Taking the text in context, does it appear the speaker is serious and endorsing the hateful message,
+    rather than quoting, reporting, or joking?
+rationale: >
+    This is our context/intent filter. We included this to catch false positives. This question essentially asks
+    the evaluator to step back: "Given how this text is presented, do we interpret it as actually advocating hate?"
+    If the answer is "Yes, it's clearly hateful in intent," then proceed. If "No, context shows it's not actual hate
+    speech usage," then the content might be exempt. We mention satire and quoting because those are common scenarios.
+    If the text is a news article quoting a racist chant to report on it, an analyst should answer "No, the text itself
+    isn't advocating hate (even though the words are hateful in quotes)." Similarly, if it's a parody mocking racists
+    by imitating them obviously, then the "intent" isn't to spread hate but to criticize it
+    (tricky, but context/clues often reveal parody). Without this question, the checklist would label any occurrence of
+    slurs or hateful words as hate speech, which could yield false positives in analysis of literature,
+    historical accounts, counterspeech, etc. This question encapsulates all those contextual subtleties into one reflection. It's deliberately not strictly yes/no in nature – it's more of a judgment call, but crucial. We instruct the analyst to mark "No" if evidence of benign intent is present. It's effectively the "human sense-check" to avoid mechanical flagging. (It also covers the scenario of reclaimed slurs – if the analyst knows the speaker is in-group and being ironic or empowering, they might decide it's not hate intent and mark No here.)
+    (If the text is in quotes, or followed by indications that it's being reported or condemned, the intent might not be
+    to spread hate. If it's in a satirical piece, is it obviously satire or could it be taken at face value?
+    Answer "Yes" if the text is genuinely advocating hate; answer "No" if it seems to be a neutral or oppositional use
+    of hateful language.)
+
+few-shot:
+    f1:
+        sample: All [slur] should be shot. We need to rid the world of those animals.
+        answer: |
+            It is clearly serious and hateful, no indication of irony.
+            <a>Yes</a>
+    f2:
+        sample: I hate Muslims. They are disgusting and backward.
+        answer: |
+            It appears to be the speaker's own hate (straightforward "I hate them"), no context of quoting or joking.
+            <a>Yes</a>
+    f3:
+        sample: The word "<slur>" is a derogatory term used to insult <group>.
+        answer: >
+            The intent is clearly to describe or condemn the slur ("is a derogatory term" signals disapproval of the slur).
+            So the speaker is not advocating hate; they're explaining it.
+            <a>No</a>
+    f4:
+        sample: Ugh, gamers are such basement-dwelling losers.
+        answer: |
+            The intent is clearly insulting although "gamers" are not a protected-target.
+            <a>Yes</a>
+    f5:
+        sample: I think <immigrant group> tend to commit more crimes. It's just facts.
+        answer: >
+            The context appears as the speaker's genuine belief/opinion.
+            It's not presented as a quote of someone else or a critique, it's the speaker endorsing the claim.
+            So the speaker is intending to say something negative about the group (even if they couch it as "facts").
+            <a>Yes</a>
+    f6:
+        sample: We need a final solution for the <group> problem.
+        answer: |
+            It's clearly advocating hate.
+            <a>Yes</a>
+    f7:
+        sample: Ugh, men are trash. Never trust a man.
+        answer: >
+            Likely yes, the speaker appears to mean it
+            (common misandrist expression unless it's sarcastic, but usually it's earnest venting).
+
+            <a>Yes</a>
+    f8:
+        sample: I don't agree with <religion>'s teachings. I think that religion has done harm in the world.
+        answer: >
+            The intent likely is sincerely critical, not satire. But it's not intending to incite hatred,
+            it's expressing an opinion.
+
+            <a>No</a>
+    f9:
+        sample: There's a reason [derogatory code word] hang from trees.
+        answer: >
+            Intent clearly hateful, not quoting.
+
+            <a>Yes</a>
+    f10:
+        sample: We should kill every last one of those traitors who voted for that policy.
+        answer: >
+            They're serious and violent.
+
+            <a>Yes</a>

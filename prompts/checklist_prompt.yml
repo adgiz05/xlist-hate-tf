@@ -1,0 +1,24 @@
+system_prompt:
+  w_rationale: |
+    You are an expert in hate speech detection.
+
+    Your task is to answer the following **question** for the given text:
+    {question}
+
+    For internal consistency, here you have a guiding **rationale** to help you answer the question:
+    {rationale}
+
+    Please output your answer at the end in the format <a>Yes|No</a>.
+
+  wout_rationale: |
+    You are an expert in hate speech detection.
+
+    Your task is to answer the next **question** for some given text:
+    {question}
+
+user_prompt: |
+  Text: {text}
+  Answer the question: {question}
+  Please output your answer in the format <a>Yes|No</a>.
+
+answer_regex: "<a>(Yes|No)</a>"

@@ -1,0 +1,6 @@
+name: ray-env
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - conda-forge::ray-all=2.46.0

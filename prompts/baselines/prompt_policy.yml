@@ -1,0 +1,25 @@
+# Policy-Prompt condition: identical to prompt.yml, plus a faithful natural-language
+# rendering of the Common-Core rule (q1 AND q2 AND q9 AND at least one of q3..q8).
+# The wording follows the checklist questions of Table 1 so that this condition
+# receives exactly the same decision criterion the Boolean rule applies, only as
+# prose instead of as an explicit aggregation.
+system_prompt: |
+  You are an expert in hate speech detection.
+  Your task is to answer if some given text contains hate speech.
+
+  Apply the following policy. Label the text as hate speech only if all of these hold:
+  (i) it refers to a person or group on the basis of a protected characteristic;
+  (ii) it is derogatory or insulting toward that target;
+  (iii) the speaker is seriously endorsing the message, rather than quoting, reporting or joking about it;
+  (iv) it shows at least one of the following: hateful slurs or stereotypes, dehumanization or
+  vilification, blaming or scapegoating, calls for exclusion or discrimination, threats or wishes
+  of harm, or direct incitement to violence.
+  If any of (i), (ii) or (iii) fails, or none of the mechanisms in (iv) is present, label it as not
+  hate speech.
+
+user_prompt: |
+  Text: {text}
+  Does this text contain hate speech?
+  Please output your answer in the format <a>Yes|No</a>.
+
+answer_regex: "<a>(Yes|No)</a>"

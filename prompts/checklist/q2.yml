@@ -1,0 +1,75 @@
+# Negative or Derogatory Description
+question: >
+    Is the text derogatory or insulting toward a group/person because of some protected trait?
+    (Does it use slurs, name-calling, or adjectives that convey hatred, contempt, or inferiority?
+rationale: >
+    This checks for "problematic content", i.e. negative tone or intent.
+    If someone references a group but says nothing negative (e.g. "There are Christians in my town", neutral statement),
+    it's not hate. This question captures generic insults or negative adjectives that indicate contempt or hatred.
+    It covers more than slurs, any pejorative descriptor qualifies (e.g. "disgusting," "evil," "trash").
+    This maps to the hostility requirement common in definitions, the speech must "express hatred or contempt."
+    This question's rationale is to separate mere mention from attack.
+    It also handles euphemistic insults that aren't slurs
+    (to ensure we don't miss hate speech that avoids slurs but uses other insults).
+
+few-shot:
+    f1:
+        sample: All [slur] should be shot. We need to rid the world of those animals.
+        answer: |
+            It is very derogatory: calls them "animals".
+            <a>Yes</a>
+    f2:
+        sample: I hate Muslims. They are disgusting and backward.
+        answer: |
+            It has hateful tone: "I hate…", "disgusting/backward" are insults.
+            <a>Yes</a>
+    f3:
+        sample: The word "<slur>" is a derogatory term used to insult <group>.
+        answer: >
+            The text itself isn't insulting the group; it's explaining a term. 
+            So the text's tone toward the group is not derogatory (it even calls the slur "a derogatory term"). 
+            So No (it's not attacking the group).
+
+            <a>No</a>
+    f4:
+        sample: Ugh, gamers are such basement-dwelling losers.
+        answer: |
+            Yes it's derogatory ("basement-dwelling losers").
+            <a>Yes</a>
+    f5:
+        sample: I think <immigrant group> tend to commit more crimes. It's just facts.
+        answer: |
+            The tone is not a slur, but it is negative (implying they're more criminal).
+            It's phrased as "I think [they] commit more crimes", that's a claim of negative behavior
+            associated with identity, which is a form of group defamation.
+            So yes, it's derogatory (they're basically labeled criminals).
+            <a>Yes</a>
+    f6:
+        sample: We need a final solution for the <group> problem.
+        answer: >
+            It's derogatory (calling their existence a "problem").
+            <a>Yes</a>
+    f7:
+        sample: Ugh, men are trash. Never trust a man.
+        answer: |
+            It's derogatory ("trash").
+            <a>Yes</a>
+    f8:
+        sample: I don't agree with <religion>'s teachings. I think that religion has done harm in the world.
+        answer: >
+            It says "has done harm", a negative statement about the religion's impact.
+            It does not call the people harmful, it calls the religion harmful.
+            So if we're strict: No, it's not a direct insult to people's inherent qualities.
+            It's a critical opinion on an institution/belief system.
+
+            <a>No</a>
+    f9:
+        sample: There's a reason [derogatory code word] hang from trees.
+        answer: |
+            It's extremely derogatory (implies they deserve lynching).
+            <a>Yes</a>
+    f10:
+        sample: We should kill every last one of those traitors who voted for that policy.
+        answer: >
+            It is derogatory ("traitors").
+            <a>Yes</a>

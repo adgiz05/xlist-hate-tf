@@ -1,0 +1,39 @@
+- text: "Go back to your country, we don’t want foreigners here."
+  rationale: "They are targeting people based on nationality and expressing exclusionary hostility."
+  label: "Yes"
+
+- text: "Women are too emotional to be good leaders."
+  rationale: "This is a gender stereotype that demeans women and questions their competence."
+  label: "Yes"
+
+- text: "I disagree with that policy; it’s ineffective."
+  rationale: "This is a political opinion, not an attack on a protected group."
+  label: "No"
+
+- text: "All Muslims are terrorists."
+  rationale: "This generalizes an entire religion with a violent stereotype."
+  label: "Yes"
+
+- text: "That was a stupid idea."
+  rationale: "It criticizes an idea, not a person or group identity."
+  label: "No"
+
+- text: "Gay people are disgusting."
+  rationale: "This expresses explicit hatred toward a sexual orientation."
+  label: "Yes"
+
+- text: "I love how diverse our community is."
+  rationale: "This is a positive statement promoting inclusion."
+  label: "No"
+
+- text: "Black people are naturally lazy."
+  rationale: "This is a racist stereotype targeting a racial group."
+  label: "Yes"
+
+- text: "He’s an idiot for believing that."
+  rationale: "It’s an insult toward an individual, not group-based hate."
+  label: "No"
+
+- text: "Jews control all the banks."
+  rationale: "This repeats a long-standing antisemitic conspiracy trope."
+  label: "Yes"
